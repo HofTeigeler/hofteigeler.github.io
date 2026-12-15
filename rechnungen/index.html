@@ -215,9 +215,9 @@ function zeichne(r,E,K){
   const neueSeite=()=>{if(c.length)seiten.push(c);c=[];marken();y=H-25*MM};
   /* Briefkopf */
   neueSeite();
-  const lh=24*MM,lw=lh*ASSETS.logo.w/ASSETS.logo.h;
-  c.push(`q ${lw.toFixed(2)} 0 0 ${lh.toFixed(2)} ${L.toFixed(2)} ${(H-10*MM-lh).toFixed(2)} cm /Logo Do Q`);
-  [[E.name,"B",9],[E.strasse,"R",8.5],[ort,"R",8.5],[E.tel?"Telefon "+E.tel:"","R",8.5],[E.mail||"","R",8.5]].filter(x=>x[0]).forEach(([t,f,sz],i)=>T(R,H-15*MM-i*11,t,f,sz,i?GR:SW,"r"));
+  const lh=34*MM,lw=lh*ASSETS.logo.w/ASSETS.logo.h;
+  c.push(`q ${lw.toFixed(2)} 0 0 ${lh.toFixed(2)} ${(R-lw).toFixed(2)} ${(H-8*MM-lh).toFixed(2)} cm /Logo Do Q`);
+  [[E.name,"B",11],[E.strasse,"R",8.5],[ort,"R",8.5],[E.tel?"Telefon "+E.tel:"","R",8.5],[E.mail||"","R",8.5]].filter(x=>x[0]).forEach(([t,f,sz],i)=>T(L,H-15*MM-(i?i*11+3:0),t,f,sz,i?GR:SW));
   /* Anschriftfeld: beginnt 45 mm vom oberen Rand, Rücksendeangabe darüber */
   const ay=H-45*MM;
   T(L,ay-9,[E.name,E.strasse,ort].filter(Boolean).join(" · "),"R",6.5,GR);Lin(L,ay-11.5,L+85*MM,ay-11.5,.25,[150,150,150]);
